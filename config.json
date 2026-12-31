@@ -1,0 +1,17 @@
+{
+  "title": "Cocoa Digest",
+  "topics": ["AI agents", "developer tools", "cloud infrastructure"],
+  "sources": [
+    { "name": "Hacker News", "type": "hn" },
+    { "name": "Fly.io Blog", "type": "rss", "url": "https://fly.io/blog/feed.xml" },
+    { "name": "Lobsters", "type": "rss", "url": "https://lobste.rs/rss" },
+    { "name": "Simon Willison", "type": "rss", "url": "https://simonwillison.net/atom/everything/" }
+  ],
+  "models": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "google/gemma-4-31b-it:free",
+    "z-ai/glm-5.3:free"
+  ],
+  "dailyHourUtc": 13,
+  "maxItems": 40
+}

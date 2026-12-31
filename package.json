@@ -1,0 +1,8 @@
+{
+  "name": "cocoa-digest",
+  "version": "1.0.0",
+  "description": "A personal research digest agent that lives on a Fly.io Sprite and calls OpenRouter through a Sprites connector.",
+  "type": "module",
+  "scripts": { "start": "node server.js", "digest": "node digest-cli.js" },
+  "engines": { "node": ">=22.5" }
+}

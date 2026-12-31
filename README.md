@@ -1,0 +1,49 @@
+# ☕ Cocoa Digest
+
+A personal research agent for [Fly.io Hack-mas](https://fly.io). It lives on a Fly.io Sprite, reads the sources you care about every day, and brews a short, themed digest. You can ask it follow-up questions.
+
+**Live demo:** https://cocoa-digest-cau22.sprites.app
+
+## How it works
+
+1. A scheduler on the Sprite runs once a day. It also catches up after the Sprite wakes from sleep.
+2. It fetches Hacker News (front page) and RSS/Atom feeds listed in `config.json`.
+3. It drops items it has already shown, using SQLite.
+4. It asks an LLM to pick the best items, group them, and write a blurb for each. The prompt forbids inventing facts.
+5. It serves the result as a web page, keeps history, and offers an "Ask the digest" box.
+
+## Sprites connector
+
+The agent never holds an API key. All model calls go to the Sprites gateway:
+
+```
+http://sprite.internal/v1/gateway/openrouter/<connection_id>/v1/chat/completions
+```
+
+An OpenRouter connector in the Fly.io org stores the key. An access policy decides which Sprites may use it. Set `GATEWAY_URL` to point at your own connection (see `lib/llm.js`).
+
+If a free model is rate-limited, the agent tries the next model in `config.json`. If every model fails, it shows a plain list.
+
+## Run it
+
+Needs Node 22.5 or newer (uses the built-in `node:sqlite`). No dependencies.
+
+```sh
+node server.js          # web UI on :3000 (set PORT to change)
+node digest-cli.js      # build one digest and exit
+```
+
+On a Sprite:
+
+```sh
+sprite-env services create web --cmd env --args PORT=8080,node,server.js \
+  --dir /home/sprite/cocoa-digest --http-port 8080
+```
+
+## Safety on a public URL
+
+- "Brew" has a 10 minute cooldown.
+- "Ask" is limited to 20 questions an hour for the whole app, and 500 characters per question.
+- All fetched text is HTML-escaped, and links must be http(s).
+
+Built during Hack-mas.
