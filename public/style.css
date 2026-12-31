@@ -28,3 +28,33 @@ article p{margin:.3rem 0 0}
 .ask input{width:calc(100% - 6rem);padding:.6rem;border:3px solid var(--green);border-radius:999px;font:inherit;margin-right:.4rem}
 .answer{white-space:pre-wrap;background:#fff;border:2px dashed var(--red);border-radius:10px;padding:.7rem 1rem;margin-top:.8rem;min-height:1rem}
 .answer:empty{display:none}
+
+/* ===== Ugly Sweater mode ===== */
+body{background:#c1121f;font-family:"Comic Sans MS","Chalkboard SE",cursive;
+ background-image:
+  linear-gradient(90deg,transparent 0 46px,#fff 46px 50px,transparent 50px 96px),
+  linear-gradient(0deg,transparent 0 46px,#fff 46px 50px,transparent 50px 96px),
+  repeating-linear-gradient(45deg,#0b6e34 0 12px,#c1121f 12px 24px)}
+header{background:repeating-linear-gradient(90deg,#0b6e34 0 20px,#fff 20px 28px,#c1121f 28px 48px,#ffd60a 48px 56px);
+ border:8px ridge #ffd60a;border-radius:0 0 40px 40px;position:relative;padding-top:2.2rem;text-shadow:2px 2px 0 #000}
+h1{font-size:2.8rem;color:#ffd60a;text-shadow:3px 3px 0 #c1121f,6px 6px 0 #000;transform:rotate(-2deg)}
+header p{background:#000a;display:inline-block;padding:.2rem .8rem;border-radius:999px}
+.mq{background:#ffd60a;color:#c1121f;font-weight:bold;border-top:3px dashed #c1121f;border-bottom:3px dashed #c1121f;margin:.6rem 0;text-shadow:none}
+.lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;height:18px;border-top:4px solid #222}
+.lights i{width:14px;height:20px;border-radius:50% 50% 60% 60%;margin-top:2px;animation:blink 1.2s infinite}
+.lights i:nth-child(4n+1){background:#ff2a2a;box-shadow:0 0 12px #ff2a2a}
+.lights i:nth-child(4n+2){background:#2aff5a;box-shadow:0 0 12px #2aff5a;animation-delay:.3s}
+.lights i:nth-child(4n+3){background:#ffd60a;box-shadow:0 0 12px #ffd60a;animation-delay:.6s}
+.lights i:nth-child(4n){background:#2a8cff;box-shadow:0 0 12px #2a8cff;animation-delay:.9s}
+@keyframes blink{50%{opacity:.25}}
+main{background:#fff6e6;border:6px double #0b6e34;border-radius:20px;margin-top:1.2rem;margin-bottom:1.2rem}
+button{background:linear-gradient(#ff3b3b,#8a0010);border:4px outset #ffd60a;color:#fff;font-weight:bold;text-shadow:1px 1px 0 #000;transform:rotate(-1deg)}
+button:hover:not(:disabled){animation:wob .3s infinite}
+@keyframes wob{50%{transform:rotate(2deg) scale(1.05)}}
+h2::before{content:"🎄 "}h2::after{content:" 🎄"}
+h2{font-size:1.5rem;text-align:center;color:#0b6e34;border-bottom:4px dotted #c1121f}
+article{border:3px dashed #c1121f;box-shadow:5px 5px 0 #0b6e34;transform:rotate(-.4deg)}
+article:nth-child(even){transform:rotate(.5deg);border-color:#0b6e34;box-shadow:5px 5px 0 #c1121f}
+article::before{content:"🎁 "}
+.history{background:#fff6e6cc;border-radius:12px;margin-bottom:2rem}
+@media(prefers-reduced-motion:reduce){.lights i,button:hover{animation:none}.mq{display:none}}

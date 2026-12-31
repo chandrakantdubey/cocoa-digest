@@ -56,7 +56,7 @@ function page(d) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${running ? '<meta http-equiv="refresh" content="8">' : ''}<title>${esc(config.title)}</title><link rel="stylesheet" href="/style.css"></head><body>
 <div class="snow" aria-hidden="true"></div>
-<header><h1>☕ ${esc(config.title)}</h1><p>Topics: ${config.topics.map(esc).join(' · ')}</p>
+<header><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>🎅 ${esc(config.title)} 🦌</h1><marquee class="mq" scrollamount="4">🎄 ~*~ SEASON'S GREETINGS FROM YOUR PERSONAL SPRITE ~*~ 🧦 NOW WITH 100% MORE COCOA ☕ ~*~ 🎁</marquee><p>Topics: ${config.topics.map(esc).join(' · ')}</p>
 <form method="post" action="/run"><button ${running ? 'disabled' : ''}>Brew a fresh digest</button></form>${state}</header>
 <main>${body}
 ${d ? `<section class="ask"><h2>Ask the digest</h2><form id="ask"><input name="q" maxlength="500" placeholder="Which of these matters most for agent builders?" required><button>Ask</button></form><div id="ans" class="answer"></div></section>
