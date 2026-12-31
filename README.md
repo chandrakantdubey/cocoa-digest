@@ -7,9 +7,9 @@ A personal research agent for [Fly.io Hack-mas](https://fly.io). It lives on a F
 ## How it works
 
 1. A scheduler on the Sprite runs once a day. It also catches up after the Sprite wakes from sleep.
-2. It fetches Hacker News (front page) and RSS/Atom feeds listed in `config.json`.
+2. It fetches Hacker News (front page and Show HN), plus RSS feeds from Lobsters, arXiv, Hugging Face, Simon Willison and Ars Technica (see `config.json`), with a cap per source so no site dominates.
 3. It drops items it has already shown, using SQLite.
-4. It asks an LLM to pick the best items, group them, and write a blurb for each. The prompt forbids inventing facts.
+4. Pass 1: an LLM picks the 12 most interesting items. The agent then fetches each article's text. Pass 2: the LLM writes a headline, a Naughty or Nice verdict with a hype meter per item, and a "Try this today" idea, using only the fetched text.
 5. It serves the result as a web page, keeps history, and offers an "Ask the digest" box.
 
 ## Sprites connector

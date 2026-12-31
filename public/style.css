@@ -58,3 +58,11 @@ article:nth-child(even){transform:rotate(.5deg);border-color:#0b6e34;box-shadow:
 article::before{content:"🎁 "}
 .history{background:#fff6e6cc;border-radius:12px;margin-bottom:2rem}
 @media(prefers-reduced-motion:reduce){.lights i,button:hover{animation:none}.mq{display:none}}
+
+.headline::before,.headline::after{content:""}
+.headline{font-size:1.9rem;line-height:1.2;color:#c1121f;border:none;text-transform:uppercase;text-shadow:2px 2px 0 #ffd60a}
+.score{text-align:center;font-size:1.3rem;font-weight:bold}
+.try{background:#ffd60a;border:4px dashed #c1121f;border-radius:12px;padding:.7rem 1rem;margin:1rem 0;font-weight:bold}
+.try a{color:#0b6e34}
+.vibe{font-size:.75rem;margin-left:.4rem;font-weight:bold}
+article.naughty{background:#fff0f0;border-color:#c1121f}

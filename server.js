@@ -45,11 +45,18 @@ async function run() {
 function page(d) {
   const history = listDigests().map((h) =>
     `<a href="/d/${h.id}">${esc(new Date(h.created_at).toUTCString().slice(0, 22))}</a>`).join('');
+  const all = d ? d.sections.flatMap((s) => s.items) : [];
+  const nice = all.filter((i) => i.vibe !== 'naughty').length;
   const body = d
-    ? `<p class="intro">${esc(d.intro)}</p>` + d.sections.map((s) => `
+    ? (d.headline ? `<h2 class="headline">${esc(d.headline)}</h2>` : '')
+      + `<p class="intro">${esc(d.intro)}</p>`
+      + (all.some((i) => i.vibe) ? `<p class="score">😇 ${nice} nice &nbsp; 😈 ${all.length - nice} naughty</p>` : '')
+      + (d.trythis ? `<aside class="try"><b>🛠 Try this today:</b> ${esc(d.trythis.idea)} <a href="${safeUrl(d.trythis.url)}" target="_blank" rel="noopener">(${esc(d.trythis.title)})</a></aside>` : '')
+      + d.sections.map((s) => `
       <section><h2>${esc(s.heading)}</h2>${s.items.map((i) => `
-        <article><a href="${safeUrl(i.url)}" rel="noopener" target="_blank">${esc(i.title)}</a>
-        <span class="src">${esc(i.source)}</span><p>${esc(i.blurb)}</p></article>`).join('')}</section>`).join('')
+        <article class="${i.vibe === 'naughty' ? 'naughty' : 'nice'}"><a href="${safeUrl(i.url)}" rel="noopener" target="_blank">${esc(i.title)}</a>
+        <span class="src">${esc(i.source)}</span>
+        ${i.vibe ? `<span class="vibe">${i.vibe === 'naughty' ? '😈 Naughty' : '😇 Nice'} · hype ${'🔥'.repeat(i.hype || 1)}</span>` : ''}<p>${esc(i.blurb)}</p></article>`).join('')}</section>`).join('')
       + `<p class="meta">Written by ${esc(d.model)} via OpenRouter, through a Sprites connector.</p>`
     : '<p class="intro">No digest yet. Press the button to brew the first one.</p>';
   const state = running ? '<p class="meta">Brewing...</p>' : lastError ? `<p class="err">${esc(lastError)}</p>` : '';

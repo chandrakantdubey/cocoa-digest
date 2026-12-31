@@ -1,11 +1,59 @@
 {
   "title": "Cocoa Digest",
-  "topics": ["AI agents", "developer tools", "cloud infrastructure"],
+  "topics": [
+    "AI agents",
+    "developer tools",
+    "cloud infrastructure"
+  ],
   "sources": [
-    { "name": "Hacker News", "type": "hn" },
-    { "name": "Fly.io Blog", "type": "rss", "url": "https://fly.io/blog/feed.xml" },
-    { "name": "Lobsters", "type": "rss", "url": "https://lobste.rs/rss" },
-    { "name": "Simon Willison", "type": "rss", "url": "https://simonwillison.net/atom/everything/" }
+    {
+      "name": "Hacker News",
+      "type": "hn",
+      "tags": "front_page",
+      "cap": 7
+    },
+    {
+      "name": "Show HN",
+      "type": "hn",
+      "tags": "show_hn",
+      "cap": 4
+    },
+    {
+      "name": "Lobsters",
+      "type": "rss",
+      "url": "https://lobste.rs/rss",
+      "cap": 5
+    },
+    {
+      "name": "arXiv AI",
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "cap": 4
+    },
+    {
+      "name": "Hugging Face",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "cap": 3
+    },
+    {
+      "name": "Simon Willison",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "cap": 4
+    },
+    {
+      "name": "Ars Technica",
+      "type": "rss",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "cap": 4
+    },
+    {
+      "name": "Fly.io Blog",
+      "type": "rss",
+      "url": "https://fly.io/blog/feed.xml",
+      "cap": 1
+    }
   ],
   "models": [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -13,5 +61,5 @@
     "z-ai/glm-5.3:free"
   ],
   "dailyHourUtc": 13,
-  "maxItems": 40
+  "maxItems": 45
 }
