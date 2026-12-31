@@ -61,5 +61,13 @@
     "z-ai/glm-5.3:free"
   ],
   "dailyHourUtc": 13,
-  "maxItems": 45
+  "maxItems": 45,
+  "connectors": {
+    "openrouter": "dsx8rHRzLz4mw6C8QZJurA",
+    "deepgram": "",
+    "resend": ""
+  },
+  "siteUrl": "https://cocoa-digest-cau22.sprites.app",
+  "emailFrom": "Cocoa Digest <onboarding@resend.dev>",
+  "voice": "aura-2-thalia-en"
 }

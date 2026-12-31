@@ -66,3 +66,9 @@ article::before{content:"🎁 "}
 .try a{color:#0b6e34}
 .vibe{font-size:.75rem;margin-left:.4rem;font-weight:bold}
 article.naughty{background:#fff0f0;border-color:#c1121f}
+.nav a{color:#ffd60a;font-size:.85rem}
+.listen{text-align:center;margin:1rem 0}.listen audio{width:100%;margin-top:.5rem}
+.admin label{display:block;margin:1rem 0;font-weight:bold}
+.admin textarea,.admin input[type=email],.admin input[type=password]{display:block;width:100%;padding:.5rem;border:3px solid #0b6e34;border-radius:10px;font:inherit}
+.admin .chk{font-weight:normal}.admin form{margin-bottom:1rem}
+.status{list-style:none;padding:0}
