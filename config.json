@@ -64,8 +64,8 @@
   "maxItems": 45,
   "connectors": {
     "openrouter": "dsx8rHRzLz4mw6C8QZJurA",
-    "deepgram": "",
-    "resend": ""
+    "deepgram": "RwWAl3BBMsA34pZpkXzxwg",
+    "resend": "4I8E4N-KnGjXUbd13QurMw"
   },
   "siteUrl": "https://cocoa-digest-cau22.sprites.app",
   "emailFrom": "Cocoa Digest <onboarding@resend.dev>",

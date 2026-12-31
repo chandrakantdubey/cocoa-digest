@@ -43,6 +43,7 @@ async function run(scheduled = false) {
   try {
     const r = await buildDigest(cfg());
     console.log('[run]', r);
+    if (r.id && ttsReady()) digestAudio(getDigest(r.id)).catch((e) => console.error('[tts] pre-render failed', e.message));
     const email = getSetting('email', '');
     if (scheduled && r.id && email && getSetting('emailDaily', false) && mailReady()) {
       await sendDigest(getDigest(r.id), email); lastEmailed = r.id; console.log('[mail] sent', r.id);
